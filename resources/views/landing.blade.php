@@ -228,8 +228,8 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="p-3 rounded-3 border border-secondary border-opacity-25 bg-black bg-opacity-50">
-                                <strong class="text-ember font-display d-block mb-1">Docker Container &amp; Render</strong>
-                                <span class="text-secondary">Virtualisasi aplikasi Laravel PHP 8.0 agar dapat diakses publik melalui HTTPS.</span>
+                                <strong class="text-ember font-display d-block mb-1">Docker Container &amp; Railway</strong>
+                                <span class="text-secondary">Virtualisasi aplikasi Laravel PHP 8.2 agar dapat diakses publik melalui HTTPS.</span>
                             </div>
                         </div>
                     </div>
