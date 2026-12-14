@@ -118,7 +118,7 @@ public function landing()
                     ]);
             }
 
-            return back()->with('success', 'Laporan dikirim ke Telegram Admin untuk verifikasi anti-hoax!');
+            return back()->with('success', 'Laporan dikirim ke Admin');
         }
 
         // JIKA ADMIN -> Langsung Geocoding, upload ke Supabase Storage, & tampilkan di peta
@@ -169,7 +169,7 @@ public function landing()
             'status' => 'Menunggu',
         ]);
 
-        return back()->with('success', 'Laporan terverifikasi berhasil dipublikasikan ke peta!');
+        return back()->with('success', 'Laporan berhasil diupload.');
     }
 
     public function updateStatus(Request $request, Report $report)
