@@ -83,6 +83,7 @@ public function landing()
             'damage_info' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'photo' => 'nullable|image|max:3072',
+            'incident_date' => 'nullable|date',
         ]);
 
         // JIKA BUKAN ADMIN -> Kirim ke Telegram Admin untuk verifikasi anti-hoax
@@ -95,10 +96,12 @@ public function landing()
                 . "<b>Judul:</b> {$data['title']}\n"
                 . "<b>Jenis:</b> {$data['disaster_type']}\n"
                 . "<b>Dampak:</b> {$data['severity']}\n"
-                . "<b>Lokasi:</b> {$data['location']}\n"
+                . "<b>Lokasi:</b> {$data['location']}\n" 
+                . "<b>Tanggal:</b> " . ($request->incident_date ?? date('Y-m-d')) . "\n"
                 . "<b>Korban:</b> " . ($data['casualties'] ?? 0) . "\n"
                 . "<b>Kerusakan:</b> " . ($data['damage_info'] ?? '-') . "\n"
                 . "<b>Deskripsi:</b> " . ($data['description'] ?? '-');
+               
 
             if ($request->hasFile('photo')) {
                 $file = $request->file('photo');
@@ -159,6 +162,7 @@ public function landing()
             'title' => $data['title'],
             'disaster_type' => $data['disaster_type'],
             'location' => $data['location'],
+            'incident_date' => $request->incident_date ?? date('Y-m-d'),
             'latitude' => $lat,
             'longitude' => $lng,
             'severity' => $data['severity'],

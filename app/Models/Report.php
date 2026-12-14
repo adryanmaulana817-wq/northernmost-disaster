@@ -13,7 +13,7 @@ class Report extends Model
 protected $fillable = [
     'user_id', 'title', 'disaster_type', 'location',
     'latitude', 'longitude', 'severity', 'casualties',
-    'damage_info', 'description', 'photo_url', 'status'
+    'damage_info', 'description', 'photo_url', 'status', 'incident_date',
 ];
 
     public function user()

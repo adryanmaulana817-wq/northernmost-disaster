@@ -225,6 +225,9 @@
                     <span class="badge bg-warning text-dark">{{ $r->status }}</span>
                 </div>
                 <small class="text-secondary d-block">{{ $r->disaster_type }} • Dampak: <b class="text-warning">{{ $r->severity }}</b> • {{ $r->location }}</small>
+                <small class="text-secondary d-block">
+                    Tanggal: {{ $r->incident_date ? \Carbon\Carbon::parse($r->incident_date)->format('d M Y') : $r->created_at->format('d M Y') }}
+                </small>
                 <small class="d-block mt-1">Korban: <b>{{ $r->casualties ?? 0 }}</b> | Kerusakan: <b>{{ $r->damage_info ?? '-' }}</b></small>
                 @if($r->photo_url)
                     <img src="{{ $r->photo_url }}" class="img-fluid rounded mt-1" style="max-height: 110px; width:100%; object-fit:cover;">
@@ -285,6 +288,10 @@
                     </div>
                 </div>
                 <div class="mb-2"><label class="form-label small">Lokasi / Daerah</label><input type="text" name="location" class="form-control form-control-sm" required placeholder="Contoh: Kota Langsa, Aceh"></div>
+                <div class="mb-2">
+                    <label class="form-label small">Tanggal Kejadian</label>
+                    <input type="date" name="incident_date" class="form-control form-control-sm" value="{{ date('Y-m-d') }}" required>
+                </div>
                 <div class="row g-2 mb-2">
                     <div class="col-6"><label class="form-label small">Latitude (Opsional)</label><input type="text" name="latitude" id="latInput" class="form-control form-control-sm" placeholder="Otomatis dari alamat"></div>
                     <div class="col-6"><label class="form-label small">Longitude (Opsional)</label><input type="text" name="longitude" id="lngInput" class="form-control form-control-sm" placeholder="Otomatis dari alamat"></div>
@@ -436,6 +443,7 @@
                 <small>Lokasi: ${@json($r->location)}</small><br>
                 <small>Korban: <b>{{ $r->casualties ?? 0 }}</b> | Kerusakan: ${@json($r->damage_info ?? '-')}</small><br>
                 <small>Status: <b>${@json($r->status)}</b></small>
+                <small>Tanggal: {{ $r->incident_date ? \Carbon\Carbon::parse($r->incident_date)->format('d M Y') : $r->created_at->format('d M Y') }}</small><br>
                 @if($r->photo_url)
                     <img src="{{ $r->photo_url }}" style="width:100%;max-height:90px;object-fit:cover;border-radius:6px;margin-top:6px;">
                 @endif
