@@ -78,6 +78,13 @@
                 padding: 12px 12px 0 12px !important;
             }
         }
+        .feed-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+[aria-expanded="false"] .feed-arrow {
+    transform: rotate(-90deg);
+}
     </style>
 </head>
 <body>
@@ -255,49 +262,63 @@
         </div>
 
         <div class="glass-card p-3">
-            <h6 class="fw-bold mb-3 font-display text-ember">Riwayat &amp; Live Feed ({{ $reports->count() }})</h6>
-            @forelse($reports as $r)
-            <div class="item-dark rounded p-2 mb-2">
-                <div class="d-flex justify-content-between">
-                    <strong class="small text-white" style="cursor:pointer;" onclick="focusReport({{ $r->latitude ?? 4.14 }}, {{ $r->longitude ?? 96.13 }})">{{ $r->title }}</strong>
-                    <span class="badge bg-warning text-dark">{{ $r->status }}</span>
-                </div>
-                <small class="text-secondary d-block">{{ $r->disaster_type }} • Dampak: <b class="text-warning">{{ $r->severity }}</b> • {{ $r->location }}</small>
-                <small class="text-secondary d-block">
-                    Tanggal: {{ $r->incident_date ? \Carbon\Carbon::parse($r->incident_date)->format('d M Y') : $r->created_at->format('d M Y') }}
-                </small>
-                <small class="d-block mt-1">Korban: <b>{{ $r->casualties ?? 0 }}</b> | Kerusakan: <b>{{ $r->damage_info ?? '-' }}</b></small>
-                @if($r->photo_url)
-                    <img src="{{ $r->photo_url }}" class="img-fluid rounded mt-1" style="max-height: 110px; width:100%; object-fit:cover;">
-                @endif
-
-                @auth
-                    @if(auth()->user()->role === 'admin')
-                    <div class="d-flex gap-1 mt-2 pt-1 border-top border-secondary border-opacity-25">
-                        <form method="POST" action="/reports/{{ $r->id }}/status" class="d-flex gap-1 flex-grow-1">
-                            @csrf @method('PATCH')
-                            <select name="status" class="form-select form-select-sm py-0">
-                                <option {{ $r->status=='Menunggu'?'selected':'' }}>Menunggu</option>
-                                <option {{ $r->status=='Ditangani'?'selected':'' }}>Ditangani</option>
-                                <option {{ $r->status=='Selesai'?'selected':'' }}>Selesai</option>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-outline-warning py-0">Simpan</button>
-                        </form>
-                        <form method="POST" action="/reports/{{ $r->id }}">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-outline-danger py-0">Hapus</button>
-                        </form>
-                    </div>
-                    @endif
-                @endauth
+            <div class="d-flex justify-content-between align-items-center"
+                 role="button"
+                 data-bs-toggle="collapse"
+                 data-bs-target="#liveFeedBody"
+                 aria-expanded="true"
+                 aria-controls="liveFeedBody"
+                 style="cursor: pointer;">
+                <h6 class="fw-bold mb-0 font-display text-ember">Riwayat &amp; Live Feed ({{ $reports->count() }})</h6>
+                <span class="badge bg-dark border border-warning border-opacity-50 text-warning px-2 py-1">
+                    <span class="feed-arrow">&#9662;</span>
+                </span>
             </div>
-            @empty
-            <p class="text-secondary small mb-0">Belum ada riwayat kejadian untuk filter ini.</p>
-            @endforelse
-        </div>
-    </div>
-</div>
 
+            <div id="liveFeedBody" class="collapse show">
+                <div class="mt-3">
+                    @forelse($reports as $r)
+                    <div class="item-dark rounded p-2 mb-2">
+                        <div class="d-flex justify-content-between">
+                            <strong class="small text-white" style="cursor:pointer;" onclick="focusReport({{ $r->latitude ?? 4.14 }}, {{ $r->longitude ?? 96.13 }})">{{ $r->title }}</strong>
+                            <span class="badge bg-warning text-dark">{{ $r->status }}</span>
+                        </div>
+                        <small class="text-secondary d-block">{{ $r->disaster_type }} • Dampak: <b class="text-warning">{{ $r->severity }}</b> • {{ $r->location }}</small>
+                        <small class="text-secondary d-block">
+                            Tanggal: {{ $r->incident_date ? \Carbon\Carbon::parse($r->incident_date)->format('d M Y') : $r->created_at->format('d M Y') }}
+                        </small>
+                        <small class="d-block mt-1">Korban: <b>{{ $r->casualties ?? 0 }}</b> | Kerusakan: <b>{{ $r->damage_info ?? '-' }}</b></small>
+                        @if($r->photo_url)
+                            <img src="{{ $r->photo_url }}" class="img-fluid rounded mt-1" style="max-height: 110px; width:100%; object-fit:cover;">
+                        @endif
+
+                        @auth
+                            @if(auth()->user()->role === 'admin')
+                            <div class="d-flex gap-1 mt-2 pt-1 border-top border-secondary border-opacity-25">
+                                <form method="POST" action="/reports/{{ $r->id }}/status" class="d-flex gap-1 flex-grow-1">
+                                    @csrf @method('PATCH')
+                                    <select name="status" class="form-select form-select-sm py-0">
+                                        <option {{ $r->status=='Menunggu'?'selected':'' }}>Menunggu</option>
+                                        <option {{ $r->status=='Ditangani'?'selected':'' }}>Ditangani</option>
+                                        <option {{ $r->status=='Selesai'?'selected':'' }}>Selesai</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-warning py-0">Simpan</button>
+                                </form>
+                                <form method="POST" action="/reports/{{ $r->id }}">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0">Hapus</button>
+                                </form>
+                            </div>
+                            @endif
+                        @endauth
+                    </div>
+                    @empty
+                    <p class="text-secondary small mb-0">Belum ada riwayat kejadian untuk filter ini.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+        
 <!-- MODAL-MODAL DI LUAR #map-wrapper -->
 @auth
 <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
