@@ -232,6 +232,25 @@
                                 <span class="text-secondary">Virtualisasi aplikasi Laravel PHP 8.2 agar dapat diakses publik melalui HTTPS.</span>
                             </div>
                         </div>
+                        <div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="small fw-semibold text-warning">Diagram Alur &amp; Arsitektur Cloud</span>
+        <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="zoomDiagram(0.2)">+</button>
+            <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="zoomDiagram(-0.2)">-</button>
+            <button type="button" class="btn btn-sm btn-outline-light py-0 px-2" onclick="resetDiagram()">Reset</button>
+        </div>
+    </div>
+
+    <div id="archViewport" style="position:relative; height:360px; overflow:hidden; border-radius:12px; border:1px solid rgba(255,107,26,0.3); background:rgba(8,10,14,0.85); cursor:grab; touch-action:none;">
+        <img id="archImg" src="/images/arsitektur.png" alt="Arsitektur Cloud Northernmost Disaster"
+             draggable="false"
+             style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%) scale(1); transform-origin:center; max-width:none; width:92%; user-select:none;">
+    </div>
+    <small class="text-secondary d-block mt-1" style="font-size:11px;">
+        Geser gambar untuk melihat detail • 
+    </small>
+</div>
                     </div>
                 </div>
             </div>
@@ -244,5 +263,49 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const viewport = document.getElementById('archViewport');
+    const img = document.getElementById('archImg');
+    let scale = 1, posX = 0, posY = 0, isDragging = false, startX = 0, startY = 0;
+
+    function updateTransform() {
+        img.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+    }
+
+    function zoomDiagram(delta) {
+        scale = Math.min(Math.max(0.6, scale + delta), 3);
+        updateTransform();
+    }
+
+    function resetDiagram() {
+        scale = 1; posX = 0; posY = 0;
+        updateTransform();
+    }
+
+    viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomDiagram(e.deltaY < 0 ? 0.12 : -0.12);
+    }, { passive: false });
+
+    viewport.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        startX = e.clientX - posX;
+        startY = e.clientY - posY;
+        viewport.style.cursor = 'grabbing';
+        viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        posX = e.clientX - startX;
+        posY = e.clientY - startY;
+        updateTransform();
+    });
+
+    viewport.addEventListener('pointerup', () => {
+        isDragging = false;
+        viewport.style.cursor = 'grab';
+    });
+</script>
 </body>
 </html>
