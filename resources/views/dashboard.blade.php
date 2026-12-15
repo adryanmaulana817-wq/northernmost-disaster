@@ -33,17 +33,28 @@
         #map-wrapper { position: relative; height: calc(100vh - 60px); width: 100%; }
         #map { height: 100%; width: 100%; z-index: 1; }
         .search-box { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 650; width: 320px; max-width: 88%; }
-        .floating-left { position: absolute; top: 14px; left: 14px; width: 330px; max-height: calc(100% - 28px); overflow-y: auto; z-index: 800; }
-        .floating-right { position: absolute; top: 14px; right: 14px; width: 370px; max-height: calc(100% - 28px); overflow-y: auto; z-index: 800; }
-        .glass-card {
-            background: linear-gradient(160deg, rgba(15, 18, 24, 0.92), rgba(9, 11, 15, 0.96)), url('/images/BG.jpg') center/cover;
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            border: 1px solid rgba(255, 107, 26, 0.28);
-            color: #f1f5f9;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+        .floating-left, .floating-right {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* Edge/IE */
         }
-        .item-dark { background: rgba(22, 26, 34, 0.88); border: 1px solid rgba(255, 107, 26, 0.18) !important; color: #e2e8f0; }
+        .floating-left::-webkit-scrollbar,
+        .floating-right::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+        .glass-card {
+            background: rgba(12, 15, 22, 0.68);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 107, 26, 0.35);
+            color: #f1f5f9;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+        .item-dark {
+            background: rgba(20, 24, 33, 0.58);
+            border: 1px solid rgba(255, 107, 26, 0.22) !important;
+            color: #e2e8f0;
+        }
         .stat-box { background: rgba(22, 26, 34, 0.9); border: 1px solid rgba(255, 107, 26, 0.22); }
         .form-control, .form-select { background-color: #12151c !important; border-color: #334155 !important; color: #f1f5f9 !important; }
         .form-control:focus, .form-select:focus { border-color: #ff9f43 !important; box-shadow: 0 0 0 0.2rem rgba(255, 107, 26, 0.22) !important; }
@@ -318,7 +329,7 @@
                 </div>
             </div>
         </div>
-        
+
 <!-- MODAL-MODAL DI LUAR #map-wrapper -->
 @auth
 <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
