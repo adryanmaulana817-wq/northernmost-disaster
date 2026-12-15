@@ -151,6 +151,21 @@
     </script>
 @endif
 
+@if($selectedType !== 'Semua' && $reports->isEmpty() && !($selectedType === 'Gempa Bumi' && $bmkgLatest))
+    <div id="toastEmptyAlert" class="toast-popup shadow-lg fw-bold px-4 py-2 rounded-pill">
+        Bencana Tidak Ada
+    </div>
+    <script>
+        setTimeout(() => {
+            const el = document.getElementById('toastEmptyAlert');
+            if (el) {
+                el.classList.add('hide');
+                setTimeout(() => el.remove(), 400);
+            }
+        }, 2000);
+    </script>
+@endif
+
 <div id="map-wrapper">
     <div id="map"></div>
 
@@ -331,8 +346,8 @@
                 </div>
             </div>
         </div>
-    </div> <!-- Penutup .floating-right -->
-</div> <!-- Penutup #map-wrapper -->
+    </div>
+</div>
 
 <!-- MODAL-MODAL DI LUAR #map-wrapper -->
 @auth
@@ -422,11 +437,24 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
 <script>
-    @php $latest = $reports->first(); @endphp
+    @php
+        $latest = $reports->first();
+        $bmkgCoords = (!empty($bmkgLatest['Coordinates'])) ? explode(',', $bmkgLatest['Coordinates']) : null;
+
+        if ($selectedType === 'Gempa Bumi' && $bmkgCoords && count($bmkgCoords) === 2) {
+            $initLat = trim($bmkgCoords[0]);
+            $initLng = trim($bmkgCoords[1]);
+            $initZoom = 8;
+        } else {
+            $initLat = $latest->latitude ?? ($bmkgCoords[0] ?? 4.14);
+            $initLng = $latest->longitude ?? ($bmkgCoords[1] ?? 96.13);
+            $initZoom = 10;
+        }
+    @endphp
     const map = L.map('map', { zoomControl: false }).setView([
-        {{ $latest->latitude ?? 4.14 }},
-        {{ $latest->longitude ?? 96.13 }}
-    ], 10);
+        {{ $initLat }},
+        {{ $initLng }}
+    ], {{ $initZoom }});
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -532,9 +560,13 @@
     // Marker Gempa Terbaru BMKG
     @if($bmkgLatest && !empty($bmkgLatest['Coordinates']))
         const coords = "{{ $bmkgLatest['Coordinates'] }}".split(',');
-        L.circleMarker([parseFloat(coords[0]), parseFloat(coords[1])], {
+        const bmkgMarker = L.circleMarker([parseFloat(coords[0]), parseFloat(coords[1])], {
             radius: 11, fillColor: '#eab308', color: '#991b1b', weight: 3, fillOpacity: 0.9
         }).addTo(map).bindPopup(`<div style="color:#0f172a;"><b>Gempa BMKG M {{ $bmkgLatest['Magnitude'] }}</b><br>${@json($bmkgLatest['Wilayah'])}</div>`);
+
+        @if($selectedType === 'Gempa Bumi')
+            bmkgMarker.openPopup();
+        @endif
     @endif
 
     map.on('click', function(e) {
