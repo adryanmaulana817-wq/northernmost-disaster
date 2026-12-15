@@ -33,9 +33,15 @@
         #map-wrapper { position: relative; height: calc(100vh - 60px); width: 100%; }
         #map { height: 100%; width: 100%; z-index: 1; }
         .search-box { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 650; width: 320px; max-width: 88%; }
-        .floating-left, .floating-right {
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* Edge/IE */
+        .floating-left {
+            position: absolute; top: 14px; left: 14px; width: 330px;
+            max-height: calc(100% - 28px); overflow-y: auto; z-index: 800;
+            scrollbar-width: none; -ms-overflow-style: none;
+        }
+        .floating-right {
+            position: absolute; top: 14px; right: 14px; width: 370px;
+            max-height: calc(100% - 28px); overflow-y: auto; z-index: 800;
+            scrollbar-width: none; -ms-overflow-style: none;
         }
         .floating-left::-webkit-scrollbar,
         .floating-right::-webkit-scrollbar {
@@ -329,7 +335,7 @@
                 </div>
             </div>
         </div>
-
+        
 <!-- MODAL-MODAL DI LUAR #map-wrapper -->
 @auth
 <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
