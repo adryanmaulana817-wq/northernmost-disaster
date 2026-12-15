@@ -69,8 +69,8 @@
             border: 1px solid rgba(255, 107, 26, 0.38);
             color: #f1f5f9;
         }
-        .modal { z-index: 2050 !important; }
         .modal-backdrop { z-index: 2040 !important; }
+        .modal { z-index: 2055 !important; }
         .toast-popup {
             position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 3000;
             background: linear-gradient(135deg, #ff6b1a, #ff9f43); color: #090a0d;
@@ -96,12 +96,12 @@
             }
         }
         .feed-arrow {
-    display: inline-block;
-    transition: transform 0.25s ease;
-}
-[aria-expanded="false"] .feed-arrow {
-    transform: rotate(-90deg);
-}
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+        [aria-expanded="false"] .feed-arrow {
+            transform: rotate(-90deg);
+        }
     </style>
 </head>
 <body>
@@ -166,57 +166,53 @@
     <div class="floating-left d-flex flex-column gap-2 p-1">
         @if($bmkgLatest)
         <div id="bmkgCarousel" class="carousel slide glass-card p-3 border-start border-4 border-warning" data-bs-ride="false" data-bs-touch="true">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-        <span class="badge font-futuristic" style="background: rgba(255,107,26,0.2); color:#ff9f43; border:1px solid #ff6b1a;">INFO RESMI BMKG</span>
-        <div class="d-flex align-items-center gap-1">
-            <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="prev" title="Geser Kiri">&lsaquo;</button>
-            <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="next" title="Geser Kanan">&rsaquo;</button>
-        </div>
-    </div>
-
-    <div class="carousel-inner">
-        <!-- SLIDE 1: GEMPA TERKINI -->
-        <div class="carousel-item active">
-            @if($bmkgLatest)
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <small class="text-warning fw-bold">Gempa Terkini</small>
-                    <small class="text-secondary">{{ $bmkgLatest['Jam'] }}</small>
-                </div>
-                <div class="d-flex align-items-center gap-3 my-2">
-                    <div class="btn-ember rounded-3 px-3 py-2 text-center font-futuristic fs-4">{{ $bmkgLatest['Magnitude'] }}</div>
-                    <div class="small">
-                        <div class="fw-bold text-white font-display">{{ $bmkgLatest['Wilayah'] }}</div>
-                        <div class="text-secondary">Kedalaman: {{ $bmkgLatest['Kedalaman'] }} • {{ $bmkgLatest['Tanggal'] }}</div>
-                    </div>
-                </div>
-                <small class="text-warning fw-semibold d-block">{{ $bmkgLatest['Potensi'] }}</small>
-            @else
-                <small class="text-secondary">Data gempa BMKG tidak tersedia.</small>
-            @endif
-        </div>
-
-        <!-- SLIDE 2: PERINGATAN DINI CUACA -->
-        <div class="carousel-item">
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <small class="text-info fw-bold">Peringatan Dini Cuaca (Nowcast)</small>
-                <small class="text-secondary">{{ count($bmkgWeatherAlerts ?? []) }} Aktif</small>
+                <span class="badge font-futuristic" style="background: rgba(255,107,26,0.2); color:#ff9f43; border:1px solid #ff6b1a;">INFO RESMI BMKG</span>
+                <div class="d-flex align-items-center gap-1">
+                    <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="prev" title="Geser Kiri">&lsaquo;</button>
+                    <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="next" title="Geser Kanan">&rsaquo;</button>
+                </div>
             </div>
-            <div style="max-height: 155px; overflow-y: auto;">
-                @forelse($bmkgWeatherAlerts ?? [] as $alert)
-                    <div class="item-dark rounded p-2 mb-2">
-                        <div class="fw-bold text-warning" style="font-size: 12px;">{{ $alert['title'] }}</div>
-                        <small class="text-light d-block mt-1" style="font-size: 11px; line-height: 1.35;">
-                            {{ \Illuminate\Support\Str::limit($alert['description'], 135) }}
-                        </small>
+
+            <div class="carousel-inner">
+                <!-- SLIDE 1: GEMPA TERKINI -->
+                <div class="carousel-item active">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-warning fw-bold">Gempa Terkini</small>
+                        <small class="text-secondary">{{ $bmkgLatest['Jam'] }}</small>
                     </div>
-                @empty
-                    <small class="text-secondary d-block py-2">Tidak ada peringatan dini cuaca ekstrem aktif saat ini.</small>
-                @endforelse
+                    <div class="d-flex align-items-center gap-3 my-2">
+                        <div class="btn-ember rounded-3 px-3 py-2 text-center font-futuristic fs-4">{{ $bmkgLatest['Magnitude'] }}</div>
+                        <div class="small">
+                            <div class="fw-bold text-white font-display">{{ $bmkgLatest['Wilayah'] }}</div>
+                            <div class="text-secondary">Kedalaman: {{ $bmkgLatest['Kedalaman'] }} • {{ $bmkgLatest['Tanggal'] }}</div>
+                        </div>
+                    </div>
+                    <small class="text-warning fw-semibold d-block">{{ $bmkgLatest['Potensi'] }}</small>
+                </div>
+
+                <!-- SLIDE 2: PERINGATAN DINI CUACA -->
+                <div class="carousel-item">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <small class="text-info fw-bold">Peringatan Dini Cuaca (Nowcast)</small>
+                        <small class="text-secondary">{{ count($bmkgWeatherAlerts ?? []) }} Aktif</small>
+                    </div>
+                    <div style="max-height: 155px; overflow-y: auto;">
+                        @forelse($bmkgWeatherAlerts ?? [] as $alert)
+                            <div class="item-dark rounded p-2 mb-2">
+                                <div class="fw-bold text-warning" style="font-size: 12px;">{{ $alert['title'] }}</div>
+                                <small class="text-light d-block mt-1" style="font-size: 11px; line-height: 1.35;">
+                                    {{ \Illuminate\Support\Str::limit($alert['description'], 135) }}
+                                </small>
+                            </div>
+                        @empty
+                            <small class="text-secondary d-block py-2">Tidak ada peringatan dini cuaca ekstrem aktif saat ini.</small>
+                        @endforelse
+                    </div>
+                    <small class="text-secondary d-block mt-1" style="font-size: 10px;">Sumber: BMKG (Nowcasting)</small>
+                </div>
             </div>
-            <small class="text-secondary d-block mt-1" style="font-size: 10px;">Sumber: BMKG (Nowcasting)</small>
         </div>
-    </div>
-</div>
         @endif
 
         <div class="glass-card p-3">
@@ -252,30 +248,30 @@
                 <h6 class="fw-bold mb-0 font-display text-success">Lokasi Posko Pengungsian ({{ $evacuationSites->count() }})</h6>
                 <button type="button" class="btn-close btn-close-white btn-sm" aria-label="Tutup" onclick="closeEvacuations()"></button>
             </div>
-           @foreach($evacuationSites as $site)
-<div class="item-dark rounded p-2 mb-2 evac-item" data-lat="{{ $site->latitude }}" data-lng="{{ $site->longitude }}">
-    <div class="d-flex justify-content-between align-items-start">
-        <strong class="small text-white" style="cursor:pointer;" onclick="focusMap({{ $site->latitude }}, {{ $site->longitude }})">{{ $site->name }}</strong>
-        <span class="badge {{ $site->status === 'Tersedia' ? 'bg-success' : 'bg-danger' }}">{{ $site->status }}</span>
-    </div>
-    <small class="text-secondary d-block">{{ $site->address }} (Kapasitas: {{ $site->capacity }}) <span class="evac-dist text-warning fw-semibold"></span></small>
-    @auth
-        @if(auth()->user()->role === 'admin')
-        <div class="d-flex gap-1 mt-1">
-            <form method="POST" action="/evacuations/{{ $site->id }}/toggle" class="m-0">
-                @csrf @method('PATCH')
-                <button type="submit" class="btn btn-outline-warning btn-sm py-0" style="font-size: 11px;">Ubah Status Posko</button>
-            </form>
-            <form method="POST" action="/evacuations/{{ $site->id }}" class="m-0" onsubmit="return confirm('Hapus posko ini?')">
-                @csrf @method('DELETE')
-                <button type="submit" class="btn btn-outline-danger btn-sm py-0" style="font-size: 11px;">Hapus Posko</button>
-            </form>
-        </div>
-        @endif
-    @endauth
-</div>
-@endforeach
-<p id="noEvacMsg" class="text-secondary small d-none mb-0">Belum ada posko pengungsian terdaftar dalam radius 100 km dari lokasi ini.</p>
+            @foreach($evacuationSites as $site)
+            <div class="item-dark rounded p-2 mb-2 evac-item" data-lat="{{ $site->latitude }}" data-lng="{{ $site->longitude }}">
+                <div class="d-flex justify-content-between align-items-start">
+                    <strong class="small text-white" style="cursor:pointer;" onclick="focusMap({{ $site->latitude }}, {{ $site->longitude }})">{{ $site->name }}</strong>
+                    <span class="badge {{ $site->status === 'Tersedia' ? 'bg-success' : 'bg-danger' }}">{{ $site->status }}</span>
+                </div>
+                <small class="text-secondary d-block">{{ $site->address }} (Kapasitas: {{ $site->capacity }}) <span class="evac-dist text-warning fw-semibold"></span></small>
+                @auth
+                    @if(auth()->user()->role === 'admin')
+                    <div class="d-flex gap-1 mt-1">
+                        <form method="POST" action="/evacuations/{{ $site->id }}/toggle" class="m-0">
+                            @csrf @method('PATCH')
+                            <button type="submit" class="btn btn-outline-warning btn-sm py-0" style="font-size: 11px;">Ubah Status Posko</button>
+                        </form>
+                        <form method="POST" action="/evacuations/{{ $site->id }}" class="m-0" onsubmit="return confirm('Hapus posko ini?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger btn-sm py-0" style="font-size: 11px;">Hapus Posko</button>
+                        </form>
+                    </div>
+                    @endif
+                @endauth
+            </div>
+            @endforeach
+            <p id="noEvacMsg" class="text-secondary small d-none mb-0">Belum ada posko pengungsian terdaftar dalam radius 100 km dari lokasi ini.</p>
         </div>
 
         <div class="glass-card p-3">
@@ -335,7 +331,9 @@
                 </div>
             </div>
         </div>
-        
+    </div> <!-- Penutup .floating-right -->
+</div> <!-- Penutup #map-wrapper -->
+
 <!-- MODAL-MODAL DI LUAR #map-wrapper -->
 @auth
 <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
@@ -490,12 +488,12 @@
     // Titik Lokasi Bencana Warga
     function getDisasterIcon(type) {
         const styles = {
-            'Banjir':        { icon: '🌊', bg: '#0284c7' },
-            'Gempa Bumi':    { icon: '🌋', bg: '#dc2626' },
-            'Tanah Longsor': { icon: '⛰️', bg: '#b45309' },
-            'Kebakaran':     { icon: '🔥', bg: '#ff6b1a' },
+            'Banjir':         { icon: '🌊', bg: '#0284c7' },
+            'Gempa Bumi':     { icon: '🌋', bg: '#dc2626' },
+            'Tanah Longsor':  { icon: '⛰️', bg: '#b45309' },
+            'Kebakaran':      { icon: '🔥', bg: '#ff6b1a' },
             'Gunung Meletus': { icon: '🌋', bg: '#991b1b' },
-            'Cuaca Ekstrem': { icon: '⛈️', bg: '#6d28d9' }
+            'Cuaca Ekstrem':  { icon: '⛈️', bg: '#6d28d9' }
         };
         const s = styles[type] || { icon: '⚠️', bg: '#ff6b1a' };
         return L.divIcon({
@@ -518,7 +516,7 @@
                 <small>${@json($r->disaster_type)} • Dampak: <b>${@json($r->severity)}</b></small><br>
                 <small>Lokasi: ${@json($r->location)}</small><br>
                 <small>Korban: <b>{{ $r->casualties ?? 0 }}</b> | Kerusakan: ${@json($r->damage_info ?? '-')}</small><br>
-                <small>Status: <b>${@json($r->status)}</b></small>
+                <small>Status: <b>${@json($r->status)}</b></small><br>
                 <small>Tanggal: {{ $r->incident_date ? \Carbon\Carbon::parse($r->incident_date)->format('d M Y') : $r->created_at->format('d M Y') }}</small><br>
                 @if($r->photo_url)
                     <img src="{{ $r->photo_url }}" style="width:100%;max-height:90px;object-fit:cover;border-radius:6px;margin-top:6px;">
