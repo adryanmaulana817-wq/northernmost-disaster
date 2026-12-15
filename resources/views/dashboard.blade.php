@@ -305,7 +305,7 @@
                 <small class="text-secondary d-block mt-1">Kosongkan koordinat agar terisi otomatis dari alamat, atau klik peta terlebih dahulu.</small>
             </div>
             <div class="modal-footer border-secondary">
-                <button type="submit" class="btn btn-ember btn-sm w-100 rounded-pill">Kirim Laporan ke Cloud</button>
+                <button type="submit" class="btn btn-ember btn-sm w-100 rounded-pill">Kirim Laporan</button>
             </div>
         </form>
     </div>
