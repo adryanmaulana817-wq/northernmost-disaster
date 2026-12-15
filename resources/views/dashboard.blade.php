@@ -141,20 +141,58 @@
     <!-- PANEL KIRI: Info Resmi BMKG + Dampak & MapReduce -->
     <div class="floating-left d-flex flex-column gap-2 p-1">
         @if($bmkgLatest)
-        <div class="glass-card p-3 border-start border-4 border-warning">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="badge font-futuristic" style="background: rgba(255,107,26,0.2); color:#ff9f43; border:1px solid #ff6b1a;">INFO RESMI BMKG</span>
-                <small class="text-secondary">{{ $bmkgLatest['Jam'] }}</small>
-            </div>
-            <div class="d-flex align-items-center gap-3 my-2">
-                <div class="btn-ember rounded-3 px-3 py-2 text-center font-futuristic fs-4">{{ $bmkgLatest['Magnitude'] }}</div>
-                <div class="small">
-                    <div class="fw-bold text-white font-display">{{ $bmkgLatest['Wilayah'] }}</div>
-                    <div class="text-secondary">Kedalaman: {{ $bmkgLatest['Kedalaman'] }} • {{ $bmkgLatest['Tanggal'] }}</div>
-                </div>
-            </div>
-            <small class="text-warning fw-semibold d-block">{{ $bmkgLatest['Potensi'] }}</small>
+        <div id="bmkgCarousel" class="carousel slide glass-card p-3 border-start border-4 border-warning" data-bs-ride="false" data-bs-touch="true">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge font-futuristic" style="background: rgba(255,107,26,0.2); color:#ff9f43; border:1px solid #ff6b1a;">INFO RESMI BMKG</span>
+        <div class="d-flex align-items-center gap-1">
+            <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="prev" title="Geser Kiri">&lsaquo;</button>
+            <button class="btn btn-sm btn-outline-warning py-0 px-2" type="button" data-bs-target="#bmkgCarousel" data-bs-slide="next" title="Geser Kanan">&rsaquo;</button>
         </div>
+    </div>
+
+    <div class="carousel-inner">
+        <!-- SLIDE 1: GEMPA TERKINI -->
+        <div class="carousel-item active">
+            @if($bmkgLatest)
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <small class="text-warning fw-bold">Gempa Terkini</small>
+                    <small class="text-secondary">{{ $bmkgLatest['Jam'] }}</small>
+                </div>
+                <div class="d-flex align-items-center gap-3 my-2">
+                    <div class="btn-ember rounded-3 px-3 py-2 text-center font-futuristic fs-4">{{ $bmkgLatest['Magnitude'] }}</div>
+                    <div class="small">
+                        <div class="fw-bold text-white font-display">{{ $bmkgLatest['Wilayah'] }}</div>
+                        <div class="text-secondary">Kedalaman: {{ $bmkgLatest['Kedalaman'] }} • {{ $bmkgLatest['Tanggal'] }}</div>
+                    </div>
+                </div>
+                <small class="text-warning fw-semibold d-block">{{ $bmkgLatest['Potensi'] }}</small>
+            @else
+                <small class="text-secondary">Data gempa BMKG tidak tersedia.</small>
+            @endif
+        </div>
+
+        <!-- SLIDE 2: PERINGATAN DINI CUACA -->
+        <div class="carousel-item">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <small class="text-info fw-bold">Peringatan Dini Cuaca (Nowcast)</small>
+                <small class="text-secondary">{{ count($bmkgWeatherAlerts ?? []) }} Aktif</small>
+            </div>
+            <div style="max-height: 155px; overflow-y: auto;">
+                @forelse($bmkgWeatherAlerts ?? [] as $alert)
+                    <div class="item-dark rounded p-2 mb-2">
+                        <div class="fw-bold text-warning" style="font-size: 12px;">{{ $alert['title'] }}</div>
+                        <small class="text-light d-block mt-1" style="font-size: 11px; line-height: 1.35;">
+                            {{ \Illuminate\Support\Str::limit($alert['description'], 135) }}
+                        </small>
+                    </div>
+                @empty
+                    <small class="text-secondary d-block py-2">Tidak ada peringatan dini cuaca ekstrem aktif saat ini.</small>
+                @endforelse
+            </div>
+            <small class="text-secondary d-block mt-1" style="font-size: 10px;">Sumber: BMKG (Nowcasting)</small>
+        </div>
+    </div>
+</div>
         @endif
 
         <div class="glass-card p-3">

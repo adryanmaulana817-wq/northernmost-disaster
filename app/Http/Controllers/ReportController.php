@@ -56,6 +56,30 @@ public function landing()
             }
         });
 
+        $bmkgWeatherAlerts = Cache::remember('bmkg_weather_alerts', 300, function () {
+        try {
+        $res = Http::withoutVerifying()->timeout(5)->get('https://www.bmkg.go.id/alerts/nowcast/id');
+        if (!$res->successful()) return [];
+
+        $xml = @simplexml_load_string($res->body(), 'SimpleXMLElement', LIBXML_NOCDATA);
+        if (!$xml || !isset($xml->channel->item)) return [];
+
+        $alerts = [];
+        foreach ($xml->channel->item as $item) {
+            $alerts[] = [
+                'title' => (string) $item->title,
+                'description' => strip_tags((string) $item->description),
+                'pubDate' => (string) $item->pubDate,
+                'link' => (string) $item->link,
+            ];
+            if (count($alerts) >= 5) break;
+        }
+        return $alerts;
+    } catch (\Throwable $e) {
+        return [];
+    }
+});
+
         // Simulasi MapReduce (rekap jumlah kejadian per jenis bencana)
         $mapped = $allReports->map(fn($item) => ['key' => $item->disaster_type, 'count' => 1]);
         $mapReduceSummary = $mapped->reduce(function ($carry, $item) {
@@ -66,7 +90,7 @@ public function landing()
 
         return view('dashboard', compact(
             'reports', 'evacuationSites', 'totalCasualties',
-            'bmkgLatest', 'mapReduceSummary', 'selectedType'
+            'bmkgLatest', 'bmkgWeatherAlerts', 'mapReduceSummary', 'selectedType'
         ));
     }
 
